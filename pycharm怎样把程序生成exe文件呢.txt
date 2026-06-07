@@ -1,0 +1,138 @@
+pip install pygame
+
+方法1：直接切换到项目目录（推荐）
+在 CMD 中执行：
+
+cmd
+cd C:\Users\Administrator\PycharmProjects\Python-MIDI-JPBJQ-2026-5-12
+
+
+
+
+
+
+
+
+
+pycharm怎样把程序生成exe文件呢？
+
+在 PyCharm 中将程序生成 exe 文件可以通过以下步骤实现：
+
+**一、安装第三方库**
+
+首先，你需要安装 PyInstaller 库，在命令提示符或终端中运行以下命令：
+
+```
+pip install pyinstaller
+```
+
+**二、配置 PyCharm**
+
+确保你的 PyCharm 项目配置正确，并且能够正常运行你的 Python 程序。
+
+**三、生成 exe 文件**
+
+1. 打开命令提示符或终端，切换到你的项目目录。
+   - 例如，在 Windows 系统中，可以使用 `cd` 命令切换目录。
+2. 运行以下命令来生成 exe 文件：
+
+   ```
+   pyinstaller --onefile your_program.py
+   ```
+
+
+   其中 `your_program.py` 是你的 Python 程序文件名。
+
+   - `--onefile` 参数表示将所有依赖项打包到一个单独的 exe 文件中。
+
+**四、查看生成的 exe 文件**
+
+生成过程完成后，你可以在项目目录下的 `dist` 文件夹中找到生成的 exe 文件。
+
+请注意以下几点：
+
+- 确保你的程序没有依赖于特定的环境变量或外部配置文件，否则可能需要进行额外的配置才能使生成的 exe 文件正常运行。
+- 如果你的程序使用了第三方库，PyInstaller 会自动尝试将这些库打包到 exe 文件中，但有时可能会出现兼容性问题。在这种情况下，你可能需要手动调整 PyInstaller 的配置或解决库的兼容性问题。
+
+
+
+
+
+main.py
+
+
+
+pygame程序
+
+pyinstaller --onefile main.py
+
+pyinstaller --onefile --icon=c.ico main.py
+
+
+
+rimidi程序
+
+pyinstaller --onefile --hidden-import=mido.backends.rtmidi main.py
+
+
+pyinstaller --onefile --icon=c.ico --hidden-import=mido.backends.rtmidi main.py
+
+
+
+
+
+要在PyInstaller命令中同时指定图标文件和隐藏导入模块，只需在命令中添加`--icon`参数即可。以下是完整的命令格式：
+
+```bash
+pyinstaller --onefile --icon=app_icon.ico --hidden-import=mido.backends.rtmidi main.py
+```
+
+### 参数说明：
+- `--onefile`：将程序打包成单个可执行文件
+- `--icon=app_icon.ico`：指定应用程序图标（替换为你的图标文件路径）
+- `--hidden-import=mido.backends.rtmidi`：确保mido库的rtmidi后端被正确打包
+- `main.py`：主程序入口文件
+
+### 使用示例：
+假设你的图标文件名为`music.ico`，位于项目根目录下，命令应写为：
+
+```bash
+pyinstaller --onefile --icon=music.ico --hidden-import=mido.backends.rtmidi main.py
+```
+
+### 注意事项：
+1. **图标文件格式**：
+   - Windows系统推荐使用`.ico`格式
+   - macOS系统可使用`.icns`或`.png`格式（需确保图标尺寸包含1024x1024）
+
+2. **路径问题**：
+   - 图标文件需与`main.py`在同一目录，或使用绝对路径
+   - 示例：`--icon=C:/path/to/your/app_icon.ico`（Windows）或`--icon=/Users/you/path/to/app_icon.ico`（macOS/Linux）
+
+3. **多系统兼容**：
+   若需同时支持Windows和macOS，建议：
+   - 在代码中使用条件判断加载不同格式图标（见上一条回答）
+   - 分别为不同系统打包并使用对应格式的图标文件
+
+4. **打包后验证**：
+   打包完成后，检查生成的可执行文件：
+   - Windows：任务栏、文件管理器中的图标
+   - macOS：应用程序图标（可能需要手动设置）
+
+通过这个命令，你可以同时解决MIDI库依赖和应用图标显示的问题。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
